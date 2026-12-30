@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "positive integer m",
+      "id": "positive",
+      "lean_fragment": "0 < m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "k = 1..n",
+      "id": "pairs",
+      "lean_fragment": "∀ i j : ℕ, 1 ≤ i → i < j → j ≤ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "pairwise incongruent modulo m",
+      "id": "residues",
+      "lean_fragment": "¬ sunPowerValue c i ≡ sunPowerValue c j [ZMOD (m : ℤ)]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "least positive integer m",
+      "id": "minimum",
+      "lean_fragment": "IsLeast {d : ℕ | sunPowerMod c n d} m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "c^(k*(k-1)/2)",
+      "id": "terms",
+      "lean_fragment": "c ^ (k * (k - 1) / 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "any integer with |c| > 1",
+      "id": "signed",
+      "lean_fragment": "∀ c : ℤ, 1 < |c|",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let D(c,n) be the least positive integer m",
+      "id": "all",
+      "lean_fragment": "∀ n : ℕ, 0 < n → sunPowerLeast c n (a n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "D(c,n)/n",
+      "id": "quotient",
+      "lean_fragment": "(fun n : ℕ => (a n : ℝ) / (n : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "= 4 as n tends to the infinity",
+      "id": "limit",
+      "lean_fragment": "Filter.atTop (nhds (4 : ℝ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-020887c3b09458dde6dd953ce4f5a5a2a25d6a1f",
+  "reading": {
+    "en": {
+      "contribution": "The limit concerns every sufficiently long prefix at a fixed base. A single infinite subsequence cannot settle convergence.",
+      "credit": "Zhi-Wei Sun extended the limit to every allowed base in revision twenty five of OEIS A392732 and part one of his MathOverflow conjecture.",
+      "motivation": "Do the minima for all allowed bases grow at the same linear rate?",
+      "statement": "Fix an integer $c$ with $|c|>1$. For $k=1,2,\\ldots$ put $u_k=c^{k(k-1)/2}$. For each positive integer $n$, let $D(c,n)$ be the least positive integer $m$ such that $u_1,\\ldots,u_n$ are pairwise incongruent modulo $m$.\n\nFor every fixed integer $c$ as above, is it true that\n$$\\lim_{n\\to\\infty}\\frac{D(c,n)}{n}=4\\,?$$",
+      "title": "Does the least modulus separating powers with triangular exponents grow like four times the length?"
+    },
+    "zh": {
+      "contribution": "这个极限约束固定底数下所有足够长的初始段。只知道一条无限子列的行为还不足以判定收敛。",
+      "credit": "孙智伟在 OEIS A392732 第 25 版中把极限猜想推广到全部允许的底数。他在 MathOverflow 的猜想第一问中也给出了这一表述。",
+      "motivation": "对每个允许的底数，最小模数是否都以相同的线性速率增长？",
+      "statement": "固定整数 $c$，满足 $|c|>1$。对 $k=1,2,\\ldots$，令 $u_k=c^{k(k-1)/2}$。对每个正整数 $n$，记 $D(c,n)$ 为使 $u_1,\\ldots,u_n$ 模 $m$ 两两不同余的最小正整数 $m$。\n\n对每个满足上述条件的固定整数 $c$，是否有\n$$\\lim_{n\\to\\infty}\\frac{D(c,n)}{n}=4\\,?$$",
+      "title": "区分前若干个三角数幂的最小模数与项数之比是否趋于四"
+    }
+  },
+  "repository": "lean4human/L4H-20261230-125139-4E76-SunTriangularPowerModuliLimit",
+  "review_scope": {
+    "boundary_cases": "The base is fixed before the limit. The term assigned to index zero is immaterial for convergence at infinity.",
+    "correspondence": {
+      "conclusion": "The ratio between the minimum and the length tends to four.",
+      "correspondence": "The product of consecutive indices is even, so natural division by two gives the triangular exponent exactly. The first term uses exponent zero. Congruence is over integers. A least element must separate the prefix and be no greater than any other positive separator. At each length there is at most one minimum.",
+      "definitions": "Take any signed integer base of absolute value greater than one. Test all positive moduli and all increasing pairs of indices.",
+      "hypotheses": "Fix each signed integer of absolute value greater than one. The length tends to infinity through the positive integers.",
+      "reviewer": "site-review-49L8MA8KJcy3cfwl-z6Wi437k89-dfYKZIiXaWnXhIc",
+      "scope": "The base is fixed before the limit. The term assigned to index zero is immaterial for convergence at infinity.",
+      "source_statement": "Fix an integer $c$ with $|c|>1$. For $k=1,2,\\ldots$ put $u_k=c^{k(k-1)/2}$. For each positive integer $n$, let $D(c,n)$ be the least positive integer $m$ such that $u_1,\\ldots,u_n$ are pairwise incongruent modulo $m$.\n\nFor every fixed integer $c$ as above, is it true that\n$$\\lim_{n\\to\\infty}\\frac{D(c,n)}{n}=4\\,?$$"
+    },
+    "dependencies": "Integer powers, integer congruence, least elements of subsets of natural numbers, primality and real limits.",
+    "domains": "Take any signed integer base of absolute value greater than one. Test all positive moduli and all increasing pairs of indices.",
+    "nonvacuity": "Base two is admissible. Its first four terms are one, two, eight and sixty four. They have distinct residues modulo five.",
+    "preparer": "site-publication-020887c3b09458dde6dd953ce4f5a5a2a25d6a1f",
+    "reviewer": "site-review-49L8MA8KJcy3cfwl-z6Wi437k89-dfYKZIiXaWnXhIc",
+    "source_sha256": "a7a26037350f8ef5ac09dec2d66d87d00671be25aef700d4e0d7d9bf6696caed",
+    "target_digest": "3b34ca96cf1b3d4179775e2088c7ba611b68bc4a9e2045a350df9d3da6f88392"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zhi-Wei Sun"
+    ],
+    "locator": "Zhi-Wei Sun, OEIS A392732, revision thirty five, lines six and seven, part one on the asymptotic ratio.",
+    "path": "README.md",
+    "prior_credit": "Zhi-Wei Sun extended the limit to every allowed base in revision twenty five of OEIS A392732 and part one of his MathOverflow conjecture.",
+    "revision": "020887c3b09458dde6dd953ce4f5a5a2a25d6a1f",
+    "sha256": "a7a26037350f8ef5ac09dec2d66d87d00671be25aef700d4e0d7d9bf6696caed"
+  },
+  "source_digest": "a7a26037350f8ef5ac09dec2d66d87d00671be25aef700d4e0d7d9bf6696caed",
+  "sources": {
+    "README.md": {
+      "sha256": "a7a26037350f8ef5ac09dec2d66d87d00671be25aef700d4e0d7d9bf6696caed"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Prime.Basic\nimport Mathlib.Data.Int.ModEq\nimport Mathlib.Order.Bounds.Defs\nimport Mathlib.Topology.Instances.Real.Lemmas\n\ndef sunPowerValue (c : ℤ) (k : ℕ) : ℤ :=\n  c ^ (k * (k - 1) / 2)\n\ndef sunPowerMod (c : ℤ) (n m : ℕ) : Prop :=\n  0 < m ∧ ∀ i j : ℕ, 1 ≤ i → i < j → j ≤ n →\n    ¬ sunPowerValue c i ≡ sunPowerValue c j [ZMOD (m : ℤ)]\n\ndef sunPowerLeast (c : ℤ) (n m : ℕ) : Prop :=\n  IsLeast {d : ℕ | sunPowerMod c n d} m\n\ndef wishpool_target_prop : Prop :=\n  ∀ c : ℤ, 1 < |c| →\n    ∃ a : ℕ → ℕ, (∀ n : ℕ, 0 < n → sunPowerLeast c n (a n)) ∧\n      Filter.Tendsto (fun n : ℕ => (a n : ℝ) / (n : ℝ))\n        Filter.atTop (nhds (4 : ℝ))\n",
+    "state": "preparing",
+    "target_digest": "3b34ca96cf1b3d4179775e2088c7ba611b68bc4a9e2045a350df9d3da6f88392"
+  },
+  "target_id": "proposition"
+}
