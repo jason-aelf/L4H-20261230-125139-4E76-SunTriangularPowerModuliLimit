@@ -9,5 +9,33 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261230-125139-4E76-SunTriangularPowerModuliLimit",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "3b34ca96cf1b3d4179775e2088c7ba611b68bc4a9e2045a350df9d3da6f88392",
+      "source": {
+        "revision": "020887c3b09458dde6dd953ce4f5a5a2a25d6a1f",
+        "path": "README.md",
+        "sha256": "a7a26037350f8ef5ac09dec2d66d87d00671be25aef700d4e0d7d9bf6696caed",
+        "authors": [
+          "Zhi-Wei Sun"
+        ],
+        "locator": "Zhi-Wei Sun, OEIS A392732, revision thirty five, lines six and seven, part one on the asymptotic ratio.",
+        "prior_credit": "Zhi-Wei Sun extended the limit to every allowed base in revision twenty five of OEIS A392732 and part one of his MathOverflow conjecture."
+      },
+      "reading": {
+        "en": {
+          "statement": "Fix an integer $c$ with $|c|>1$. For $k=1,2,\\ldots$ put $u_k=c^{k(k-1)/2}$. For each positive integer $n$, let $D(c,n)$ be the least positive integer $m$ such that $u_1,\\ldots,u_n$ are pairwise incongruent modulo $m$.\n\nFor every fixed integer $c$ as above, is it true that\n$$\\lim_{n\\to\\infty}\\frac{D(c,n)}{n}=4\\,?$$",
+          "title": "Does the least modulus separating powers with triangular exponents grow like four times the length?",
+          "value": "The limit concerns every sufficiently long prefix at a fixed base. A single infinite subsequence cannot settle convergence."
+        },
+        "zh": {
+          "statement": "固定整数 $c$，满足 $|c|>1$。对 $k=1,2,\\ldots$，令 $u_k=c^{k(k-1)/2}$。对每个正整数 $n$，记 $D(c,n)$ 为使 $u_1,\\ldots,u_n$ 模 $m$ 两两不同余的最小正整数 $m$。\n\n对每个满足上述条件的固定整数 $c$，是否有\n$$\\lim_{n\\to\\infty}\\frac{D(c,n)}{n}=4\\,?$$",
+          "title": "区分前若干个三角数幂的最小模数与项数之比是否趋于四",
+          "value": "这个极限约束固定底数下所有足够长的初始段。只知道一条无限子列的行为还不足以判定收敛。"
+        }
+      }
+    }
+  }
 }
