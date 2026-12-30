@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "3b34ca96cf1b3d4179775e2088c7ba611b68bc4a9e2045a350df9d3da6f88392",
-      "source": {
-        "revision": "020887c3b09458dde6dd953ce4f5a5a2a25d6a1f",
-        "path": "README.md",
-        "sha256": "a7a26037350f8ef5ac09dec2d66d87d00671be25aef700d4e0d7d9bf6696caed",
-        "authors": [
-          "Zhi-Wei Sun"
-        ],
-        "locator": "Zhi-Wei Sun, OEIS A392732, revision thirty five, lines six and seven, part one on the asymptotic ratio.",
-        "prior_credit": "Zhi-Wei Sun extended the limit to every allowed base in revision twenty five of OEIS A392732 and part one of his MathOverflow conjecture."
-      },
       "reading": {
         "en": {
           "statement": "Fix an integer $c$ with $|c|>1$. For $k=1,2,\\ldots$ put $u_k=c^{k(k-1)/2}$. For each positive integer $n$, let $D(c,n)$ be the least positive integer $m$ such that $u_1,\\ldots,u_n$ are pairwise incongruent modulo $m$.\n\nFor every fixed integer $c$ as above, is it true that\n$$\\lim_{n\\to\\infty}\\frac{D(c,n)}{n}=4\\,?$$",
@@ -35,7 +23,43 @@
           "title": "区分前若干个三角数幂的最小模数与项数之比是否趋于四",
           "value": "这个极限约束固定底数下所有足够长的初始段。只知道一条无限子列的行为还不足以判定收敛。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The base is fixed before the limit. The term assigned to index zero is immaterial for convergence at infinity.",
+        "correspondence": {
+          "conclusion": "The ratio between the minimum and the length tends to four.",
+          "correspondence": "The product of consecutive indices is even, so natural division by two gives the triangular exponent exactly. The first term uses exponent zero. Congruence is over integers. A least element must separate the prefix and be no greater than any other positive separator. At each length there is at most one minimum.",
+          "definitions": "Take any signed integer base of absolute value greater than one. Test all positive moduli and all increasing pairs of indices.",
+          "hypotheses": "Fix each signed integer of absolute value greater than one. The length tends to infinity through the positive integers.",
+          "reviewer": "site-review-49L8MA8KJcy3cfwl-z6Wi437k89-dfYKZIiXaWnXhIc",
+          "scope": "The base is fixed before the limit. The term assigned to index zero is immaterial for convergence at infinity.",
+          "source_statement": "Fix an integer $c$ with $|c|>1$. For $k=1,2,\\ldots$ put $u_k=c^{k(k-1)/2}$. For each positive integer $n$, let $D(c,n)$ be the least positive integer $m$ such that $u_1,\\ldots,u_n$ are pairwise incongruent modulo $m$.\n\nFor every fixed integer $c$ as above, is it true that\n$$\\lim_{n\\to\\infty}\\frac{D(c,n)}{n}=4\\,?$$"
+        },
+        "dependencies": "Integer powers, integer congruence, least elements of subsets of natural numbers, primality and real limits.",
+        "domains": "Take any signed integer base of absolute value greater than one. Test all positive moduli and all increasing pairs of indices.",
+        "evidence": {
+          "audit_sha256": "4ce24c7edc1a1fdc6183cf18bcafd916e046b58ca598437dd07b585c62b9a3e4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3ca3217a230f7dca2f7c604203d76509bfde6fda3b5d53c35b962863a797603d"
+        },
+        "nonvacuity": "Base two is admissible. Its first four terms are one, two, eight and sixty four. They have distinct residues modulo five.",
+        "preparer": "site-publication-020887c3b09458dde6dd953ce4f5a5a2a25d6a1f",
+        "reviewer": "site-review-49L8MA8KJcy3cfwl-z6Wi437k89-dfYKZIiXaWnXhIc",
+        "source_sha256": "a7a26037350f8ef5ac09dec2d66d87d00671be25aef700d4e0d7d9bf6696caed",
+        "target_digest": "3b34ca96cf1b3d4179775e2088c7ba611b68bc4a9e2045a350df9d3da6f88392"
+      },
+      "source": {
+        "authors": [
+          "Zhi-Wei Sun"
+        ],
+        "locator": "Zhi-Wei Sun, OEIS A392732, revision thirty five, lines six and seven, part one on the asymptotic ratio.",
+        "path": "README.md",
+        "prior_credit": "Zhi-Wei Sun extended the limit to every allowed base in revision twenty five of OEIS A392732 and part one of his MathOverflow conjecture.",
+        "revision": "020887c3b09458dde6dd953ce4f5a5a2a25d6a1f",
+        "sha256": "a7a26037350f8ef5ac09dec2d66d87d00671be25aef700d4e0d7d9bf6696caed"
+      },
+      "state": "ready",
+      "target_digest": "3b34ca96cf1b3d4179775e2088c7ba611b68bc4a9e2045a350df9d3da6f88392"
     }
   }
 }
