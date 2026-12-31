@@ -10,12 +10,14 @@ cd "$MATHLIB_WORKSPACE"
 lake env sh -eu -c '
   cd "$1"
   export LEAN_PATH="$1:${LEAN_PATH:-}"
-  for m in UndoubledCore UndoubledExistence UndoubledCertificates PowerTwo Period Mixed Shared Short Stronger Finite Tail Unified Density
+  for m in UndoubledCore UndoubledExistence UndoubledCertificates PowerTwo Period Mixed Shared Short Stronger Finite Tail Unified Density Spacing
   do
     lean --trust=0 -j1 -DwarningAsError=true -o "$m.olean" "$m.lean"
   done
-  leanchecker Density
+  leanchecker Spacing
 ' sh "$dir"
 ```
+
+The extension in Spacing.lean proves an equivalence for base 2. The limit is 4 if and only if for every real b > 4, each sufficiently large n admits a safe prime p with 4n − 1 ≤ p < bn. The proof excludes the two exceptional prime families in the earlier classification, derives D(2,n) ≥ 4n − 7 for n ≥ 100, and uses the shift n + 2 in the necessary direction.
 
 Codex assisted jason-aelf with the proofs, verification and writing. Original contributions are offered under CC BY 4.0.
