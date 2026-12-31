@@ -10,11 +10,11 @@ cd "$MATHLIB_WORKSPACE"
 lake env sh -eu -c '
   cd "$1"
   export LEAN_PATH="$1:${LEAN_PATH:-}"
-  for m in UndoubledCore UndoubledExistence UndoubledCertificates PowerTwo Period Mixed Shared Short Stronger Finite Tail Unified Density Spacing Exceptions
+  for m in UndoubledCore UndoubledExistence UndoubledCertificates PowerTwo Period Mixed Shared Short Stronger Finite Tail Unified Density Spacing Exceptions AllBases
   do
     lean --trust=0 -j1 -DwarningAsError=true -o "$m.olean" "$m.lean"
   done
-  leanchecker Exceptions
+  leanchecker AllBases
 ' sh "$dir"
 ```
 
@@ -26,5 +26,7 @@ Exceptions.lean characterizes convergence to 4 for all admissible bases outside 
 - A prime p = 3·2^k + 1 with c^(floor(p/2)) unequal to 1 modulo p.
 
 An exception of the first type provides a separator at length 2^(k−1). One of the second type provides a separator at length 2^k. When the exceptions are eventually absent, the classification of small prime separators and the composite bound give the same eventual lower bound 4n−7 as for base 2. The safe-prime spacing condition supplies the upper bound. For a finite example, 2^8 is 1 modulo 17 but 2^4 is −1, so checking only half the predecessor would miss this exception. The original target also includes the bases in the two excluded residue classes.
+
+AllBases.lean removes the residue restriction. The exact frozen proposition is equivalent to safe-prime spacing together with the eventual absence of the two exceptions for each fixed base, as stated in fullCharacterization. The additional case is a power of two as least modulus. For odd bases, the congruence c² ≡ 1 modulo 8 lifts to give the bound 4n. For even bases, the vanishing tail gives the stronger bound 8n for n ≥ 5. The bound 4n is sharp for separation at c = 3, n = 8, m = 32. The resulting equivalence leaves the prime conditions open.
 
 Codex assisted jason-aelf with the proofs, verification and writing. Original contributions are offered under CC BY 4.0.
