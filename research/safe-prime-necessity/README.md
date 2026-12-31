@@ -10,14 +10,21 @@ cd "$MATHLIB_WORKSPACE"
 lake env sh -eu -c '
   cd "$1"
   export LEAN_PATH="$1:${LEAN_PATH:-}"
-  for m in UndoubledCore UndoubledExistence UndoubledCertificates PowerTwo Period Mixed Shared Short Stronger Finite Tail Unified Density Spacing
+  for m in UndoubledCore UndoubledExistence UndoubledCertificates PowerTwo Period Mixed Shared Short Stronger Finite Tail Unified Density Spacing Exceptions
   do
     lean --trust=0 -j1 -DwarningAsError=true -o "$m.olean" "$m.lean"
   done
-  leanchecker Spacing
+  leanchecker Exceptions
 ' sh "$dir"
 ```
 
 The extension in Spacing.lean proves an equivalence for base 2. The limit is 4 if and only if for every real b > 4, each sufficiently large n admits a safe prime p with 4n − 1 ≤ p < bn. The proof excludes the two exceptional prime families in the earlier classification, derives D(2,n) ≥ 4n − 7 for n ≥ 100, and uses the shift n + 2 in the necessary direction.
+
+Exceptions.lean characterizes convergence to 4 for all admissible bases outside the two residue classes ±3 modulo 8. It is equivalent to safe-prime spacing and the eventual absence, for each such fixed base c, of these exceptions:
+
+- A prime p = 2^k + 1 with c^(floor(p/4)) unequal to 1 modulo p.
+- A prime p = 3·2^k + 1 with c^(floor(p/2)) unequal to 1 modulo p.
+
+An exception of the first type provides a separator at length 2^(k−1). One of the second type provides a separator at length 2^k. When the exceptions are eventually absent, the classification of small prime separators and the composite bound give the same eventual lower bound 4n−7 as for base 2. The safe-prime spacing condition supplies the upper bound. For a finite example, 2^8 is 1 modulo 17 but 2^4 is −1, so checking only half the predecessor would miss this exception. The original target also includes the bases in the two excluded residue classes.
 
 Codex assisted jason-aelf with the proofs, verification and writing. Original contributions are offered under CC BY 4.0.
